@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dari Naufal Nurrohmat untuk Laila Quthratun Nada</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS DARI KODE ASLI ANDA */
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300&display=swap');
+
+        :root {
+            --primary-color: #A34E78; /* Mawar Tua (Romantic Rose) */
+            --secondary-color: #F8E8EE; /* Pink Sangat Pucat */
+            --text-color: #333333;
+            --light-text-color: #ffffff;
+            --shadow-light: 0 4px 10px rgba(0, 0, 0, 0.1);
+            --button-hover: #8e3e60;
+            --correct-color: #4CAF50; /* Hijau */
+            --incorrect-color: #F44336; /* Merah */
+            --progress-bar-color: #E0BBE4; /* Warna Progress Bar */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background: var(--secondary-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image: linear-gradient(135deg, #F8E8EE 0%, #E0BBE4 100%);
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: var(--shadow-light);
+            max-width: 700px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-color);
+            margin-top: 20px;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+        }
+
+         .section-title2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-color);
+            margin-top: 20px;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        /* Tombol Aksi */
+        .action-button {
+            background-color: var(--primary-color);
+            color: var(--light-text-color);
+            border: none;
+            padding: 12px 25px;
+            margin-top: 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: background-color 0.3s, transform 0.2s, opacity 0.3s;
+        }
+        .action-button:hover:not(:disabled) {
+            background-color: var(--button-hover);
+            transform: translateY(-2px);
+        }
+        .action-button:disabled {
+            cursor: pointer;
+            opacity: 1;
+            transform: none;
+        }
+
+        /* --- Countdown Timer --- */
+        .countdown-timer {
+            display: flex; 
+            justify-content: center; 
+            gap: 15px; 
+            margin-bottom: 20px;
+        }
+        .timer-box {
+            background: var(--primary-color); 
+            color: var(--light-text-color); 
+            padding: 10px 15px; 
+            border-radius: 8px; 
+            box-shadow: var(--shadow-light); 
+            min-width: 70px;
+        }
+        .timer-box span {
+            display: block; 
+            font-size: 2.2em; 
+            font-weight: 700;
+        }
+        .timer-box small {
+            display: block; 
+            font-size: 0.8em; 
+            opacity: 0.8;
+        }
+        .hidden { 
+            display: none; 
+        }
+
+        /* --- Styling Halaman Quiz & Final --- */
+        #quiz-page, #success-page, #final-message-page {
+            text-align: left;
+            padding: 20px;
+        }
+        /* Style untuk Progress Bar */
+        .progress-bar-container {
+            width: 100%;
+            background-color: var(--secondary-color);
+            border-radius: 5px;
+            margin-bottom: 25px;
+            height: 15px;
+            overflow: hidden;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        .progress-bar {
+            height: 100%;
+            width: 0%; /* Mulai dari 0% */
+            background-color: var(--primary-color);
+            transition: width 0.5s ease-in-out;
+            border-radius: 5px;
+        }
+
+        .question-card {
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow-light);
+            text-align: center;
+        }
+        .question-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            text-align: center; 
+        }
+        .quiz-option-container {
+            margin-bottom: 15px;
+        }
+        .answer-button {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            background: var(--secondary-color);
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .answer-button:hover:not(:disabled) {
+            background-color: #E0BBE4;
+        }
+        .answer-button:disabled {
+            cursor: default;
+        }
+
+        /* Feedback Kuis */
+        .answer-button.correct {
+            background-color: var(--correct-color);
+            color: var(--light-text-color);
+            border-color: var(--correct-color);
+        }
+        .answer-button.incorrect {
+            background-color: var(--incorrect-color);
+            color: var(--light-text-color);
+            border-color: var(--incorrect-color);
+            animation: shake 0.5s;
+        }
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            50% { transform: translateX(5px); }
+            75% { transform: translateX(-5px); }
+            100% { transform: translateX(0); }
+        }
+
+        /* Galeri Foto */
+        .photo-gallery {
+            display: flex;
+            justify-content: space-around;
+            gap: 15px; 
+            margin-top: 30px;
+            flex-wrap: wrap; 
+        }
+        .photo-gallery img {
+            width: 48%; 
+            max-width: 250px; 
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            object-fit: cover; 
+        }
+
+        /* Gambar Ilustrasi */
+        .cute-image {
+            width: 100%;
+            max-width: 300px;
+            height: auto;
+            border-radius: 10px;
+            margin: 20px auto;
+            display: block;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Pesan Akhir (Final Message Page) */
+        #final-message-page p {
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        .signature {
+            margin-top: 30px;
+            font-style: italic;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-align: right;
+        }
+        
+        /* Kontrol Musik */
+        #music-toggle {
+            position: fixed; 
+            top: 15px; 
+            right: 15px; 
+            background: rgba(0,0,0,0.4); 
+            border: none; 
+            border-radius: 50%; 
+            width: 40px; 
+            height: 40px; 
+            color: white; 
+            cursor: pointer; 
+            font-size: 1.2em; 
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background-color 0.3s;
+        }
+        #music-toggle:hover {
+            background-color: rgba(0,0,0,0.6);
+        }
+
+        /* Efek Hujan Hati */
+        #heart-rain-container {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; overflow: hidden;
+        }
+        .heart {
+            position: absolute; 
+            color: var(--primary-color); 
+            font-size: 20px; 
+            transform: rotate(-45deg); 
+            animation: fall linear infinite; 
+            opacity: 0.8;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(-45deg); opacity: 0.5; }
+            100% { transform: translateY(100vh) rotate(-45deg); opacity: 0; }
+        }
+
+        /* Footer */
+        .footer-credit {
+            margin-top: 30px; 
+            font-size: 0.9em;
+            color: #777;
+            text-align: center;
+        }
+
+        .highlight-message {
+            background: linear-gradient(90deg, #fde2e4, #e4b1cb);
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 16px;
+            color: #a34e78;
+            font-weight: 600;
+            font-size: 1em;
+            box-shadow: 0 0 12px rgba(163, 78, 120, 0.25);
+            animation: pulse 2.5s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 8px rgba(163,78,120,0.3); }
+            50% { transform: scale(1.05); box-shadow: 0 0 20px rgba(163,78,120,0.45); }
+            100% { transform: scale(1); box-shadow: 0 0 8px rgba(163,78,120,0.3); }
+        }
+    </style>
+</head>
+<body>
+    <button id="music-toggle" style="position: fixed; top: 15px; right: 15px; background: rgba(0,0,0,0.4); border: none; border-radius: 50%; width: 40px; height: 40px; color: white; cursor: pointer; font-size: 1.2em; z-index: 100;">
+        🔊
+    </button>
+    
+    <audio id="bg-music" loop>
+        <source src="Padi - Tempat Terakhir.mp3" type="audio/mpeg">
+        Browser Anda tidak mendukung elemen audio.
+    </audio>
+
+    <div id="heart-rain-container"></div>
+
+    <main class="container">
+        <div id="landing-page">
+            <header>
+                <h1 class="section-title">Spesial untuk Ayangkuu Tercinta <br>Laila Quthratun Nada</h1>
+                <p><b>Happy Birthday yang Ke-24  🎂</b></p>
+                <img src="animasi imut.jpeg" alt="Gambar pasangan imut" class="cute-image">
+            </header>
+
+            <section class="countdown-section">
+                <h2 class="section-title2">Level Up Alert!<br> Countdown Menuju Hari Spesial <b>Si Pemilik Hatiku!</b></h2>
+                <div id="countdown" class="countdown-timer">
+                    <div class="timer-box"><span id="days">00</span><small>Hari</small></div>
+                    <div class="timer-box"><span id="hours">00</span><small>Jam</small></div>
+                    <div class="timer-box"><span id="minutes">00</span><small>Menit</small></div>
+                    <div class="timer-box"><span id="seconds">00</span><small>Detik</small></div>
+                </div>
+                <p class="romantic-message" id="opening-message">
+                    Cieee, bentar lagi ada yang umurnya bertambah nihhh! 😌  Aku seneng banget bisa siap-siap ngerayain kelahiranmu. Makasih banyak udah hadir menjadi bagian hidupku, <b>kamu gift terbaik dari semesta.</b> Kamu bikin hidupku jadi lebih <b>lengkap dan utuh</b> 
+                    <br><br>
+                    Aku serius mau menua sama kamu, dan jadi<b> orang yang nemenin kamu di semua ulang tahun berikutnya.</b> Itu janji yang aku mau. Walaupun belum waktunya, <b>Happy Pre-Birthday yaaa, sayangku!</b>🥳 Semoga panjang umur, sehat selalu, & rezeki melimpah! <b>I love you, forever</b>❤️✨                </p>
+
+                <button id="start-quiz-button" class="action-button" onclick="goToQuiz()">Buka Hadiah Kita Sekarang! 🎁</button>
+            </section>
+            <p class="footer-credit">© Dibuat dengan Cinta, oleh Kekasihmu.</p>
+        </div>
+
+        <div id="quiz-page" class="hidden">
+            <h2 class="section-title" style="text-align: center;">Eitss, Jawab Kuis Dulu Yaa!😁</h2>
+            <p style="text-align: center; margin-bottom: 20px;">Jawab kuis ini, kamu harus benar semua untuk membuka pesan hadiah terakhir!</p>
+            <div class="progress-bar-container">
+                <div id="quiz-progress-bar" class="progress-bar"></div>
+            </div>
+
+            <div id="quiz-content"></div>
+
+            <p id="quiz-result" style="text-align: center; font-weight: bold; margin-top: 20px;"></p>
+            <p class="footer-credit">© Dibuat dengan Cinta, oleh Kekasihmu.</p>
+        </div>
+
+        <div id="success-page" class="hidden" style="text-align: center;">
+            <h2 class="section-title">Yeayyy, Kamu Kamu Berhasil Menjawab Semua Kuis! ❤️</h2>
+            <img src="foto 3.jpeg" alt="Gambar Hadiah" class="cute-image" style="max-width: 250px;">
+            <div style="text-align: center; margin-top: 20px;">
+                <p class="highlight-message">💌 Silahkan Lihat Pesan Hadiah di Bawah Ini 🎁</p>
+            </div>
+            <button id="open-message-button" class="action-button" onclick="goToFinalMessage()">Buka Pesan Hadiah</button>
+            <p class="footer-credit">© Dibuat dengan Cinta, oleh Kekasihmu.</p>
+        </div>
+
+
+        <div id="final-message-page" class="hidden">
+            <h2 class="section-title" style="text-align: center;">💌 Happy Birthday yang ke-24 Ayangkuu 💌</h2>
+            <p>
+                Selamat Ulang Tahun, Ayanggg! 🥳 Hari ini adalah perayaan untuk salah satu sosok yang paling berharga dalam hidupku 💖<br><br>
+                Jika hidup adalah perjalanan, maka dirimu adalah kompas 🧭 dan pelabuhan terakhirku sekaligus. Dengarkan baik-baik lirik lagu yang sedang diputar ini, “Sendiri aku tak bisa seimbang, Apa jadinya bila kau tak di sisi” 🎶 Itu adalah ringkasan jujur dari perasaanku. Kau adalah sayap di bawahku, memastikan aku tak pernah jatuh dan selalu memiliki kekuatan untuk menatap ke depan 🕊️✨
+                <br><br>
+                Tanpamu, Surga pun terasa dingin. Keindahan dan kebahagiaan sejati hanya kurasakan saat melihat senyummu. Kau adalah janji kebahagiaan yang tak pernah usai 😊🌹
+                <br><br>
+                Aku tak meminta apa-apa lagi selain janji: Aku ingin menua bersamamu, menjadikanmu bidadari abadi yang menemani setiap langkahku, hingga kita melabuhkan hidup di keabadian bersama 💍🤍
+                <br><br>
+                Terima kasih telah menjadi alasanku untuk berbahagia. Aku berharap hari ulang tahunmu ini dipenuhi oleh cinta, tawa, dan semua yang kau impikan 🎉🎂
+                <br><br>
+                I Love Youu, lebih dari kata-kata bisa jelaskan ❤️❤️❤️
+            </p>
+            <p class="signature">
+                — Dari Kekasihmu
+            </p>
+            
+            <div class="photo-gallery">
+                <img src="foto 1.jpeg" alt="Foto Kenangan 1">
+                <img src="foto 4.jpeg" alt="Foto Kenangan 2">
+            </div>
+            
+            <p class="footer-credit">© Dibuat dengan Cinta, oleh Kekasihmu.</p>
+        </div>
+    </main>
+
+    <script>
+        // --- KONSTANTA AUDIO & KONTROL MUSIK ---
+        const music = document.getElementById('bg-music');
+        
+        // PENTING: Tambahkan kembali logika kontrol musik yang hilang
+        const musicToggle = document.getElementById('music-toggle');
+        let isMuted = false;
+
+        if(musicToggle) {
+            musicToggle.addEventListener('click', () => {
+                isMuted = !isMuted;
+                music.muted = isMuted;
+                musicToggle.textContent = isMuted ? '🔇' : '🔊';
+                // Jika unmute dan belum play, coba play
+                if (!music.paused && isMuted === false) {
+                    music.play().catch(e => console.log("Gagal play setelah unmute:", e));
+                }
+            });
+        }
+        // END KONTROL MUSIK
+
+        // --- COUNTDOWN LOGIC ---
+        const currentDate = new Date();
+        let targetYear = currentDate.getFullYear();
+        if (currentDate.getMonth() === 10 && currentDate.getDate() > 16) {
+            targetYear++;
+        } else if (currentDate.getMonth() > 10) {
+            targetYear++;
+        }
+        const birthdayDate = new Date(`November 16, ${targetYear} 00:00:00`).getTime();
+        const daysEl = document.getElementById("days");
+        const hoursEl = document.getElementById("hours");
+        const minutesEl = document.getElementById("minutes");
+        const secondsEl = document.getElementById("seconds");
+        const startQuizButton = document.getElementById("start-quiz-button");
+
+        const updateCountdown = () => {
+            const now = new Date().getTime();
+            const distance = birthdayDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            if (distance < 0) {
+                clearInterval(countdownInterval);
+                daysEl.textContent = hoursEl.textContent = minutesEl.textContent = secondsEl.textContent = "00";
+                const countdownDiv = document.getElementById('countdown');
+                countdownDiv.innerHTML = `<h3 style="color:var(--primary-color);">🎉 HARI INI HARI ULANG TAHUNMU! 🎉</h3>`;
+                startQuizButton.textContent = "Buka Hadiah & Rayakan Cinta Kita! ❤️";
+            } else {
+                daysEl.textContent = String(days).padStart(2, '0');
+                hoursEl.textContent = String(hours).padStart(2, '0');
+                minutesEl.textContent = String(minutes).padStart(2, '0');
+                secondsEl.textContent = String(seconds).padStart(2, '0');
+                startQuizButton.textContent = "Buka Hadiahmu Sekarang! 🎁";
+            }
+        };
+
+        updateCountdown();
+        const countdownInterval = setInterval(updateCountdown, 1000);
+
+        // --- QUIZ LOGIC ---
+        const quizContent = document.getElementById('quiz-content');
+        const quizResult = document.getElementById('quiz-result');
+        const progressBarEl = document.getElementById('quiz-progress-bar');
+
+        const questionsData = [
+            {
+                q: "Mengapa aku merasa  tak bisa seimbang saat sendirian di dunia ini?",
+                correct: 'B',
+                options: [
+                    { id: 'A', text: "Karena aku sedang mencoba jurus berdiri satu kaki" },
+                    { id: 'B', text: "Karena kau adalah penyeimbang hidupku" },
+                    { id: 'C', text: "Karena gravitasi bumi tiba-tiba error" },
+                    { id: 'D', text: "Karena dompetku kempes, jadi bobotnya kurang pas" }
+                ]
+            },
+            {
+                q: "Meskipun di Surga, mengapa aku tak bahagia tanpamu?",
+                correct: 'A',
+                options: [
+                    { id: 'A', text: "Karena bahagiaku mutlak hanya bersamamu" },
+                    { id: 'B', text: "Karena aku rindu kucing janda putih mulus di rumahku" },
+                    { id: 'C', text: "Karena aku ketinggalan sandal di gerbang Surga" },
+                    { id: 'D', text: "Karena awan di sini nggak bisa dijadikan wallpaper" }
+                ]
+            },
+            {
+                q: "Di dunia ini, aku ingin kau menjadi apa?",
+                correct: 'D',
+                options: [
+                    { id: 'A', text: "Partner main ludo dan penyumbang koin ludo" },
+                    { id: 'B', text: "Orang yang ingetin aku makan tapi lupa masakin" },
+                    { id: 'C', text: "Pengingat alarm yang malah ikut ketiduran" },
+                    { id: 'D', text: "Teman hidupku sampai akhir waktu" }
+                ]
+            },
+            {
+                q: "Di manakah tempat terakhir hati ini akan melabuhkan hidup?",
+                correct: 'C',
+                options: [
+                    { id: 'A', text: "Di rumah mertua, kalau berani" },
+                    { id: 'B', text: "Di rumah tetangga, soalnya Wi-Fi-nya kenceng" },
+                    { id: 'C', text: "Di sisimu, untuk selamanya" },
+                    { id: 'D', text: "Di warung nasi goreng langganan" }
+                ]
+            }
+        ];
+        const totalQuestions = questionsData.length;
+        let currentQuestionIndex = 0;
+
+        function updateProgressBar() {
+            const progressPercentage = (currentQuestionIndex / totalQuestions) * 100;
+            progressBarEl.style.width = progressPercentage + '%';
+        }
+
+        // --- FUNGSI NAVIGASI YANG DIMODIFIKASI ---
+        function showPage(pageId) {
+            document.getElementById('landing-page').classList.add('hidden');
+            document.getElementById('quiz-page').classList.add('hidden');
+            document.getElementById('success-page').classList.add('hidden'); 
+            document.getElementById('final-message-page').classList.add('hidden'); 
+
+            document.getElementById(pageId).classList.remove('hidden');
+        }
+
+        function goToQuiz() {
+            // PERBAIKAN: COBA PUTAR MUSIK SAAT TOMBOL PERTAMA DIKLIK
+            if(music) {
+                music.play().catch(error => {
+                    console.log("Audio diblokir.", error);
+                });
+            }
+
+            currentQuestionIndex = 0;
+            quizResult.textContent = '';
+            showPage('quiz-page');
+            renderQuestion();
+        }
+        
+        // Fungsi baru untuk pindah ke Halaman Pesan Utama
+        function goToFinalMessage() {
+            showPage('final-message-page');
+        }
+
+        // --- FUNGSI KUIS ---
+        function renderQuestion() {
+            updateProgressBar();
+
+            if (currentQuestionIndex < totalQuestions) {
+                const qData = questionsData[currentQuestionIndex];
+                let optionsHtml = '';
+                qData.options.forEach(option => {
+                    optionsHtml += `<button class="answer-button" data-id="${option.id}" onclick="checkAnswer(this, '${qData.correct}', '${option.id}')">${option.id}. ${option.text}</button>`;
+                });
+
+                quizContent.innerHTML = `
+                    <div class="question-card" data-index="${currentQuestionIndex}">
+                        <h3 style="text-align: center;">Pertanyaan ${currentQuestionIndex + 1}: ${qData.q}</h3>
+                        <div class="quiz-option-container">${optionsHtml}</div>
+                    </div>
+                `;
+            } else {
+                // Kuis Selesai dengan Jawaban Benar Semua (PINDAH KE HALAMAN SUCCESS)
+                progressBarEl.style.width = '100%';
+                showPage('success-page');
+            }
+        }
+
+        function checkAnswer(button, correctAnswer, selectedAnswer) {
+            const questionCard = button.closest('.question-card');
+            const buttons = questionCard.querySelectorAll('.answer-button');
+            buttons.forEach(btn => {
+                btn.disabled = true;
+            });
+
+            if (selectedAnswer === correctAnswer) {
+                button.classList.add('correct');
+                quizResult.textContent = 'Jawaban Benar! Melanjutkan...'; // Tambahkan feedback positif
+                setTimeout(() => {
+                    currentQuestionIndex++;
+                    renderQuestion();
+                    quizResult.textContent = ''; // Hapus pesan hasil
+                }, 1000);
+            } else {
+                button.classList.add('incorrect');
+                const correctButton = questionCard.querySelector(`[data-id="${correctAnswer}"]`);
+                correctButton.classList.add('correct');
+                quizResult.innerHTML = `<span style="color:var(--incorrect-color); font-size:1.1em;">Sayang, ada jawaban yang kurang tepat. Kamu harus mengulang dari awal untuk membuka hadiah terakhir! Semangat! 💪</span>`;
+                setTimeout(() => {
+                    currentQuestionIndex = 0;
+                    renderQuestion();
+                    quizResult.textContent = '';
+                }, 3000);
+            }
+        }
+        
+        // --- LOGIKA HUJAN HATI ---
+        const heartContainer = document.getElementById('heart-rain-container');
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '&#10084;';
+            heart.style.left = Math.random() * 100 + 'vw';
+            const size = Math.random() * 15 + 10;
+            heart.style.fontSize = size + 'px';
+            const duration = Math.random() * 5 + 5;
+            heart.style.animationDuration = duration + 's';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            heartContainer.appendChild(heart);
+            setTimeout(() => {
+                heart.remove();
+            }, duration * 1000);
+        }
+        setInterval(createHeart, 500);
+    </script>
+</body>
+</html>
